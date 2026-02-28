@@ -1,0 +1,132 @@
+# You define tools as functions:
+
+@beta_tool
+def reader_tool(document: str) -> str:
+    """Extract key points from document"""
+    return "key points here"
+
+@beta_tool
+def analyzer_tool(extracted_info: str) -> str:
+    """Analyze the extracted information"""
+    return "analysis here"
+
+@beta_tool
+def reporter_tool(analysis: str) -> str:
+    """Write professional report"""
+    return "report here"
+
+# Tool Runner automatically chains them:
+# Document → reader_tool → analyzer_tool → reporter_tool → Report
+```
+
+### **How It Works**
+```
+┌────────────────────────────────────────┐
+│  You define tools with @beta_tool      │
+├────────────────────────────────────────┤
+│  Tool Runner sees all tools available  │
+├────────────────────────────────────────┤
+│  Claude decides which tool to call     │
+├────────────────────────────────────────┤
+│  Tool executes automatically           │
+├────────────────────────────────────────┤
+│  Claude gets result, calls next tool   │
+├────────────────────────────────────────┤
+│  Loop continues until done             │
+└────────────────────────────────────────┘
+```
+
+---
+
+## 📊 Tool Runner Advantages
+
+| Aspect | Manual Loop | Tool Runner |
+|--------|------------|-------------|
+| **Code Length** | 150+ lines | 80 lines |
+| **Flexibility** | Maximum | Good |
+| **Automation** | Manual | Automatic |
+| **Claude Decides Flow** | You decide | Claude decides |
+| **Production-Ready** | Yes | Beta (but stable) |
+| **Learning Curve** | Easier | Medium |
+
+---
+
+## 🚀 PROMPT FOR CLAUDE CODE (Option 2)
+
+Copy this into Claude Code:
+```
+Create a document analysis agent team using Claude API Tool Runner (beta).
+
+PROJECT: Document Analysis with Tool Runner
+DESCRIPTION: Three agents work together using @beta_tool decorated functions that Tool Runner automatically orchestrates.
+
+REQUIREMENTS:
+
+1. agent_team.py should:
+   - Import from anthropic with beta features
+   - Use @beta_tool decorator for three functions:
+     * reader_tool(document: str) -> str
+       - Extracts 5-7 key points from document
+       - Returns formatted key points
+     * analyzer_tool(extracted_info: str) -> str  
+       - Analyzes patterns and insights from key points
+       - Returns analysis with findings
+     * reporter_tool(analysis: str) -> str
+       - Writes professional report from analysis
+       - Includes: EXECUTIVE SUMMARY, KEY FINDINGS, RECOMMENDATIONS
+   
+   - Create process_document() function that:
+     * Takes a document as input
+     * Creates client with anthropic API
+     * Uses tool_runner to automatically orchestrate the tools
+     * Claude decides which tools to call in sequence
+     * Returns final report
+   
+   - Include main example with sample document
+   - Print progress and final report
+
+2. requirements.txt:
+   - anthropic (latest)
+   - python-dotenv
+
+3. .env.example:
+   - ANTHROPIC_API_KEY=your-key-here
+
+4. README.md:
+   - Explain what Tool Runner is
+   - Setup instructions
+   - How to run
+   - How tools work together
+   - Example output
+
+5. sample_documents.py:
+   - 3 different sample documents to test
+   - Include one about quantum computing
+   - Include one about AI/agents
+   - Include one about your choice
+
+IMPORTANT:
+- Use claude-opus-4-5-20251101 model
+- Use tool_runner from anthropic beta
+- Each @beta_tool should have clear docstring
+- Show which tool is running with print statements
+- Make it educational with comments
+- Handle errors gracefully
+```
+
+---
+
+## 📋 SHORTER PROMPT (If Above is Too Long)
+```
+Create agent team with Tool Runner (Option 2):
+
+Use @beta_tool decorators for three functions:
+1. reader_tool - extract key points
+2. analyzer_tool - analyze patterns  
+3. reporter_tool - write report
+
+Tool Runner automatically chains them.
+
+Files: agent_team.py, requirements.txt, .env.example, README.md, sample_documents.py
+
+Use claude-opus-4-5-20251101. Show progress with prints. Include working example.
